@@ -105,6 +105,8 @@ doxtr-cli[all]>=0.2.0
 doxtr-asciidoc>=0.1.0
 doxtr-drawio>=0.1.0
 doxtr-roadmap>=0.3.0
+doxtr-data-core>=0.1.0
+doxtr-smart-table>=0.1.0
 # d2 lang support
 doxtr-d2[all]>=0.5.0
 doxtr-music[all]>=0.2.1
