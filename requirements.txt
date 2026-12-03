@@ -92,23 +92,24 @@ setuptools
 pbr
 pytest
 doxtr-xlink>=2.1.0
-doxtr-theme-core>=0.3.0
-doxtr-html-theme-core>=0.2.0
-doxtr-pdf-theme-core[fonts,images]>=2.0.1
-doxtr-epub-theme-core>=0.2.0
-doxtr-theme-aubergine>=0.1.1
-doxtr-html-theme-aubergine>=0.2.0
-doxtr-pdf-theme-aubergine>=0.2.0
-doxtr-epub-theme-aubergine>=0.2.0
-doxtr-cli[all]>=0.1.0
+doxtr-theme-core>=0.5.1
+doxtr-html-theme-core>=0.4.2
+doxtr-pdf-theme-core[fonts,images]>=2.2.1
+doxtr-epub-theme-core>=0.4.1
+doxtr-theme-aubergine>=0.1.3
+doxtr-html-theme-aubergine>=0.4.2
+doxtr-pdf-theme-aubergine>=0.3.2
+doxtr-epub-theme-aubergine>=0.3.2
+doxtr-theme-solarized>=0.1.2
+doxtr-cli[all]>=0.2.0
 doxtr-asciidoc>=0.1.0
 doxtr-drawio>=0.1.0
 doxtr-roadmap>=0.3.0
 # d2 lang support
-doxtr-d2[all]>=0.4.0
-doxtr-music[all]>=0.2.0
+doxtr-d2[all]>=0.5.0
+doxtr-music[all]>=0.2.1
 doxtr-rag[all]>=0.2.0
-doxtr-doto[all]>=0.5.0
+doxtr-doto[all]>=0.5.1
 doxtr-hugo[all]>=0.1.0
 git+https://github.com/doxtr/doxtr-dynacsv#subdirectory=doxtr-dynacsv
 
