@@ -3,10 +3,15 @@
 # ==========================================
 # Fonts are no longer built here; they live in a dedicated fonts image
 # (see Dockerfile.fonts) and are imported directly by the runtime image.
-FROM ubuntu:26.04 AS builder
+ARG BASE_IMAGE=ubuntu:26.04
+FROM ${BASE_IMAGE} AS builder
 LABEL maintainer="Jens Frey <jens.frey@coffeecrew.org>" Version="2026-12-03"
 
 ENV DEBIAN_FRONTEND=noninteractive
+
+ARG APT_MIRROR=""
+ARG APT_SECURITY_MIRROR=""
+ARG APT_PROXY=""
 
 # Check for releases at https://github.com/jgraph/drawio-desktop/releases
 ARG DRAWIO_VER=32.4.1
@@ -21,10 +26,61 @@ ARG HUGO_VER=0.140.2
 ARG DARTSASS_VER=1.83.0
 
 # Install only the tools needed to build the venv and download assets
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3-full python3-venv python3-dev build-essential gcc g++ libffi-dev \
-    wget curl aria2 unzip git ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+RUN set -eu; \
+    _apt_configured=0; \
+    _apt_host() { printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#/.*$##; s#^.*@##; s#^\[##; s#\](:[0-9]+)?$##; s#:[0-9]+$##'; }; \
+    if [ -n "${APT_MIRROR:-}" ]; then \
+      _m="${APT_MIRROR%/}"; _s="${APT_SECURITY_MIRROR:-}"; _s="${_s%/}"; \
+      if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then \
+        cp /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/.ubuntu.sources.orig; \
+        awk -v mirror="$_m" -v sec="$_s" 'function flush(n,i,is_sec,l){if(buf=="")return; n=split(buf,l,"\n"); is_sec=0; for(i=1;i<=n;i++){if(l[i]~/^Suites:.*-security([ \t]|$)/)is_sec=1} for(i=1;i<=n;i++){if(l[i]~/^URIs:[ \t]*/){if(is_sec && sec!=""){l[i]="URIs: " sec "/"} else if(!is_sec){l[i]="URIs: " mirror "/"}} print l[i]} buf=""} /^[ \t]*$/{flush(); print $0; next} {buf=(buf==""?$0:buf "\n" $0)} END{flush()}' \
+          /etc/apt/sources.list.d/.ubuntu.sources.orig > /etc/apt/sources.list.d/ubuntu.sources; \
+      fi; \
+      if [ -f /etc/apt/sources.list ]; then \
+        cp /etc/apt/sources.list /etc/apt/.sources.list.orig; \
+        awk -v mirror="$_m" -v sec="$_s" '/^[ \t]*deb(-src)?[ \t]+/{is_sec=($0~/-security([ \t]|$)/); t=""; if(is_sec && sec!="") t=sec "/"; else if(!is_sec) t=mirror "/"; if(t!=""){for(i=1;i<=NF;i++){if($i~/^https?:\/\//){$i=t; break}}}} {print}' \
+          /etc/apt/.sources.list.orig > /etc/apt/sources.list; \
+      fi; \
+      _hm="$(_apt_host "$_m")"; \
+      { \
+        printf 'Acquire::http::Proxy::%s "DIRECT";\n' "$_hm"; \
+        printf 'Acquire::https::Proxy::%s "DIRECT";\n' "$_hm"; \
+        case "$_m" in https://*) printf 'Acquire::https::%s::Verify-Peer "false";\nAcquire::https::%s::Verify-Host "false";\n' "$_hm" "$_hm" ;; esac; \
+        if [ -n "$_s" ]; then \
+          _hs="$(_apt_host "$_s")"; \
+          if [ "$_hs" != "$_hm" ]; then \
+            printf 'Acquire::http::Proxy::%s "DIRECT";\n' "$_hs"; \
+            printf 'Acquire::https::Proxy::%s "DIRECT";\n' "$_hs"; \
+          fi; \
+          case "$_s" in https://*) if [ "$_hs" != "$_hm" ] || [ "${_m#https://}" = "$_m" ]; then printf 'Acquire::https::%s::Verify-Peer "false";\nAcquire::https::%s::Verify-Host "false";\n' "$_hs" "$_hs"; fi ;; esac; \
+        fi; \
+      } > /etc/apt/apt.conf.d/99doxtr-local-apt; \
+      _apt_configured=1; \
+    elif [ -n "${APT_PROXY:-}" ]; then \
+      { \
+        printf 'Acquire::http::Proxy "%s";\n' "${APT_PROXY}"; \
+        printf 'Acquire::https::Proxy "%s";\n' "${HTTPS_PROXY:-DIRECT}"; \
+      } > /etc/apt/apt.conf.d/99doxtr-local-apt; \
+      _apt_configured=1; \
+    fi; \
+    if [ "$_apt_configured" -eq 1 ]; then \
+      if ! apt-get update -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=1; then \
+        echo "WARNING: Local APT config failed in container; falling back to upstream mirrors" >&2; \
+        if [ -f /etc/apt/sources.list.d/.ubuntu.sources.orig ]; then mv /etc/apt/sources.list.d/.ubuntu.sources.orig /etc/apt/sources.list.d/ubuntu.sources; fi; \
+        if [ -f /etc/apt/.sources.list.orig ]; then mv /etc/apt/.sources.list.orig /etc/apt/sources.list; fi; \
+        rm -f /etc/apt/apt.conf.d/99doxtr-local-apt; \
+        apt-get update; \
+      fi; \
+    else \
+      apt-get update; \
+    fi; \
+    apt-get install -y --no-install-recommends \
+      python3-full python3-venv python3-dev build-essential gcc g++ libffi-dev \
+      wget curl aria2 unzip git ca-certificates; \
+    if [ -f /etc/apt/sources.list.d/.ubuntu.sources.orig ]; then mv /etc/apt/sources.list.d/.ubuntu.sources.orig /etc/apt/sources.list.d/ubuntu.sources; fi; \
+    if [ -f /etc/apt/.sources.list.orig ]; then mv /etc/apt/.sources.list.orig /etc/apt/sources.list; fi; \
+    rm -f /etc/apt/apt.conf.d/99doxtr-local-apt; \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 1. Build the Python virtual environment
 RUN python3 -m venv /opt/venv
