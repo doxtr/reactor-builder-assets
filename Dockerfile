@@ -5,7 +5,7 @@
 # (see Dockerfile.fonts) and are imported directly by the runtime image.
 ARG BASE_IMAGE=ubuntu:26.04
 FROM ${BASE_IMAGE} AS builder
-LABEL maintainer="Jens Frey <jens.frey@coffeecrew.org>" Version="2026-12-03"
+LABEL maintainer="Jens Frey <jens.frey@coffeecrew.org>" Version="2026-12-07"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
