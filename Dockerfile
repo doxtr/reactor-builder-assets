@@ -5,7 +5,7 @@
 # (see Dockerfile.fonts) and are imported directly by the runtime image.
 ARG BASE_IMAGE=ubuntu:26.04
 FROM ${BASE_IMAGE} AS builder
-LABEL maintainer="Jens Frey <jens.frey@coffeecrew.org>" Version="2026-12-08"
+LABEL maintainer="Jens Frey <jens.frey@coffeecrew.org>" Version="2026-12-09"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -14,16 +14,16 @@ ARG APT_SECURITY_MIRROR=""
 ARG APT_PROXY=""
 
 # Check for releases at https://github.com/jgraph/drawio-desktop/releases
-ARG DRAWIO_VER=32.4.1
+ARG DRAWIO_VER=32.8.0
 
 # Check for releases at https://github.com/plantuml/plantuml/releases
-ARG PLANTUML_VER=1.2026.8
+ARG PLANTUML_VER=1.2026.10
 
 # Check releases at https://github.com/gohugoio/hugo/releases
-ARG HUGO_VER=0.140.2
+ARG HUGO_VER=0.172.0
 
 # Check releases at https://github.com/sass/dart-sass/releases
-ARG DARTSASS_VER=1.83.0
+ARG DARTSASS_VER=1.109.0
 
 # Install only the tools needed to build the venv and download assets
 RUN set -eu; \

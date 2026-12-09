@@ -91,8 +91,8 @@ sphinx-subfigure
 setuptools
 pbr
 pytest
-doxtr-xlink>=2.2.0
-doxtr-theme-core>=0.7.0
+doxtr-xlink>=2.2.1
+doxtr-theme-core>=0.8.0
 doxtr-html-layout-core>=0.2.0
 doxtr-pdf-layout-core[fonts,images]>=0.1.0
 doxtr-epub-layout-core>=0.1.0
@@ -101,19 +101,23 @@ doxtr-html-layout-atlas>=0.2.0
 doxtr-pdf-layout-atlas>=0.1.0
 doxtr-epub-layout-atlas>=0.1.0
 doxtr-theme-solarized>=0.2.0
+doxtr-html-layout-grid>=0.1.0
+doxtr-pdf-layout-grid>=0.1.0
+doxtr-epub-layout-grid>=0.1.0
+doxtr-theme-grid>=0.1.0
 doxtr-cli[all]>=0.3.1
 doxtr-asciidoc>=0.1.0
 doxtr-drawio>=0.2.0
 doxtr-roadmap>=0.5.0
 doxtr-data-core>=0.1.0
-doxtr-smart-table>=0.1.1
+doxtr-smart-table>=0.1.2
 doxtr-secops[roadmap]>=0.2.0
 doxtr-mdr[all]>=0.1.1
 # d2 lang support
-doxtr-d2[all]>=0.5.2
-doxtr-music[all]>=0.2.2
+doxtr-d2[all]>=0.5.3
+doxtr-music[all]>=0.2.3
 doxtr-rag[all]>=0.2.0
-doxtr-doto[all]>=0.6.0
+doxtr-doto[all]>=0.6.1
 doxtr-hugo[all]>=0.1.0
 git+https://github.com/doxtr/doxtr-dynacsv#subdirectory=doxtr-dynacsv
 
