@@ -115,7 +115,7 @@ doxtr-drawio>=0.2.0
 doxtr-roadmap>=0.5.0
 doxtr-data-core>=0.1.0
 doxtr-smart-table>=0.1.2
-doxtr-secops[all]>=0.3.0
+doxtr-secops[all]>=0.3.1
 doxtr-mdr[all]>=0.1.1
 # d2 lang support
 doxtr-d2[all]>=0.5.3
