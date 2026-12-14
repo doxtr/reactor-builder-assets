@@ -124,6 +124,7 @@ doxtr-music[all]>=0.2.3
 doxtr-rag[all]>=0.2.0
 doxtr-doto[all]>=0.7.0
 doxtr-hugo[all]>=0.1.0
+doxtr-prez[all]>=0.1.0
 git+https://github.com/doxtr/doxtr-dynacsv#subdirectory=doxtr-dynacsv
 
 # doxtr-rag runtime dependencies
