@@ -31,7 +31,7 @@ esbonio
 sphinx-tags
 sphinx-design
 sphinx-needs>=9.4.0
-doxtr-image-theme>=0.1.0
+doxtr-image-theme>=0.1.1
 sphinxcontrib-newsfeed
 ablog
 poetry
