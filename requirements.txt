@@ -153,3 +153,16 @@ rich>=13.0
 textual>=0.60
 tomli-w>=1.0
 kaleido
+
+# Scientific writing, statistical analysis & graph visualization
+scipy
+statsmodels
+scikit-learn
+networkx
+sympy
+
+# HSLU academic theme suite
+doxtr-theme-hslu>=0.1.0
+doxtr-html-layout-hslu>=0.1.0
+doxtr-pdf-layout-hslu>=0.1.0
+doxtr-epub-layout-hslu>=0.1.0
