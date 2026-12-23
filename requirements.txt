@@ -166,3 +166,9 @@ doxtr-theme-hslu>=0.2.0
 doxtr-html-layout-hslu>=0.2.0
 doxtr-pdf-layout-hslu>=0.2.0
 doxtr-epub-layout-hslu>=0.2.0
+
+# Saffron culinary & recipe theme suite
+doxtr-theme-saffron>=0.5.0
+doxtr-html-layout-saffron>=0.5.0
+doxtr-pdf-layout-saffron>=0.3.0
+doxtr-epub-layout-saffron>=0.3.0
